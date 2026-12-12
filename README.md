@@ -12,7 +12,11 @@ A single-file interactive guide to every mountain bike park in New Zealand where
 - Region-by-region park cards: vertical, trails, season, lift, badges, and a data line showing how well each card's figures are verified, when they were last checked and the sources behind them
 - Map of New Zealand with region-coloured park pins and shaded terrain, built into the file (no tile server)
 - **Stats** view: rank the parks by vertical drop or trail distance, or filter by badge
-- **Mountain** view: pick parks and see their vertical drop as a skyline
+- **Mountain** view, three styles picked with the Style buttons and remembered on the device:
+  - **Spike map** (default): a tilted map with a spike rising from each park, spike height = vertical drop. All of New Zealand or a Southern Alps close-up, with a tilt slider.
+  - **Summit crown**: a ring of peaks, one per park, grouped by region from west to east, or sorted tallest first.
+  - **Classic**: pick parks and see their vertical drop as a skyline (the shared peak chart, unchanged).
+  Spike map and Summit crown follow the search and region filter, and draw every park on one shared scale. Their code is the same block in the Canada, USA and New Zealand guides; only the `MV` settings object above it differs.
 - Metric / Imperial / Both units, search, region filter, share button
 - Four colour schemes, named for New Zealand landscapes: Southern Alps (light, the default), Fiordland (blue), Pōhutukawa (red-brown) and Kauri (green)
 
@@ -79,6 +83,7 @@ The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.b
 - **Map outlines** (`NZ_LAND_GEO`) are Natural Earth 1:10m regions, simplified. Rebuild with `python3 -I tools/build_geo.py nz_adm1.json out.json 0.004 3` from Natural Earth's `ne_10m_admin_1_states_provinces` filtered to New Zealand.
 - **Terrain shading** (`NZ_RELIEF`) is a 700 px WebP hillshade embedded as base64 (about 230 KB of the file), placed over the exact `MAP_HOME` box. Rebuild it from the zoom-7 Terrarium tiles of Mapzen/Tilezen Terrain Tiles on AWS Open Data: run `python3 -I tools/build_relief.py --list 7` for the 40 tiles to fetch from `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png` into a folder, then `python3 -I tools/build_relief.py <folder> relief.webp`, and paste the base64 of `relief.webp` into `NZ_RELIEF`. If `MAP_HOME` changes, change the box at the top of the script to match. Strength is `.map-relief { opacity }` in the CSS.
 - **The peak chart** (`renderPeakChart`) is byte-identical with the Canada and USA guides. Change it in all three or none.
+- **Mountain tab styles** (Spike map, Summit crown) are one block marked `MOUNTAIN TAB STYLES (shared)`, the same in the Canada and USA guides. What is New Zealand's own sits in the `MV` settings object just above it: the map frames (`frames`, in degrees; south is negative), the land shapes, colours, wording and how a park card opens. Change the shared block in all three guides or none.
 - **Clustering differs from the Canada and USA guides.** Their rule is "every park its own dot from the opening zoom". Here Skyline Queenstown and Coronet Peak are ~13 km apart, so the three Queenstown-area parks show as one numbered bubble until zoom 9. Tap the bubble or the Otago button to separate them.
 - Park text is injected without escaping. That's fine while this file is the only source; escape it if data ever comes from a form or feed.
 
