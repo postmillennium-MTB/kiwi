@@ -10,7 +10,7 @@ Last update: December 2026.
 A single-file interactive guide to every mountain bike park in New Zealand where a chairlift or gondola carries your bike up. It is built from the [Canada lift-served parks guide](https://github.com/postmillennium-MTB/Canada-mtb-parks) and shares its layout, themes and code, so a fix in one can be copied to the other.
 
 - Region-by-region park cards: vertical, trails, season, lift, badges, and a data line showing how well each card's figures are verified, when they were last checked and the sources behind them
-- Map of New Zealand with region-coloured park pins, built into the file (no tile server)
+- Map of New Zealand with region-coloured park pins and shaded terrain, built into the file (no tile server)
 - **Stats** view: rank the parks by vertical drop or trail distance, or filter by badge
 - **Mountain** view: pick parks and see their vertical drop as a skyline
 - Metric / Imperial / Both units, search, region filter, share button
@@ -77,6 +77,7 @@ The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.b
 - **Adding a park** is one entry in `PARKS`. Give it `conf`, `checked` and `sources`. Counts, the hero pills, the story text, the map and both charts update themselves.
 - **Regions** are in `PROVINCES`. The name is kept from the Canada guide on purpose (also `park.province`, `provColor`…) so fixes port between the two files without a rename. Read "province" as "region".
 - **Map outlines** (`NZ_LAND_GEO`) are Natural Earth 1:10m regions, simplified. Rebuild with `python3 -I tools/build_geo.py nz_adm1.json out.json 0.004 3` from Natural Earth's `ne_10m_admin_1_states_provinces` filtered to New Zealand.
+- **Terrain shading** (`NZ_RELIEF`) is a 700 px WebP hillshade embedded as base64 (about 230 KB of the file), placed over the exact `MAP_HOME` box. Rebuild it from the zoom-7 Terrarium tiles of Mapzen/Tilezen Terrain Tiles on AWS Open Data: run `python3 -I tools/build_relief.py --list 7` for the 40 tiles to fetch from `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png` into a folder, then `python3 -I tools/build_relief.py <folder> relief.webp`, and paste the base64 of `relief.webp` into `NZ_RELIEF`. If `MAP_HOME` changes, change the box at the top of the script to match. Strength is `.map-relief { opacity }` in the CSS.
 - **The peak chart** (`renderPeakChart`) is byte-identical with the Canada and USA guides. Change it in all three or none.
 - **Clustering differs from the Canada and USA guides.** Their rule is "every park its own dot from the opening zoom". Here Skyline Queenstown and Coronet Peak are ~13 km apart, so the three Queenstown-area parks show as one numbered bubble until zoom 9. Tap the bubble or the Otago button to separate them.
 - Park text is injected without escaping. That's fine while this file is the only source; escape it if data ever comes from a form or feed.
@@ -88,7 +89,7 @@ The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.b
 
 ## Credits
 
-Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlines and place names from Natural Earth (public domain). Background patterns adapted from US Design Patents No. 12,657 and No. 268,339, both expired. Fonts from Google Fonts (the one outside request).
+Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlines and place names from Natural Earth (public domain). Terrain shading from Terrain Tiles on AWS Open Data (Mapzen/Tilezen), whose New Zealand elevation comes from LINZ (CC BY 4.0), with SRTM, GMTED2010 and ETOPO1. Background patterns adapted from US Design Patents No. 12,657 and No. 268,339, both expired. Fonts from Google Fonts (the one outside request).
 
 ## License
 
