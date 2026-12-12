@@ -56,7 +56,7 @@ Trail distance shows "—" where a park doesn't publish one, and those parks sor
 
 ## What this tool does not do
 
-- **Shuttle-only riding is excluded**, however good the descent. The test is "does a chairlift or gondola carry bikes", never "does the operator call it a bike park".
+- **Shuttle-only riding is excluded**, however good the descent. The test is "does a chairlift, gondola or funicular carry bikes up to dedicated downhill trails", never "does the operator call it a bike park".
 - **Whakapapa (Mt Ruapehu) is excluded.** The Sky Waka gondola runs in summer, but the operator says downhill biking isn't allowed because national park bylaws limit bikes to formed roads.
 - **Mt Hutt is excluded.** Its website lists no summer operation.
 - **No road-trip planner.** The Canada guide's road-trip mode was removed; New Zealand would need its own road network baked in.
@@ -120,6 +120,13 @@ The rule: change a shared block in all four guides or in none. After a change, r
 it, or add `--github` to compare what is on GitHub. It prints OK for each block or shows
 the lines that drifted. A new feature that every guide should get belongs in a shared
 block, with the per-guide settings kept outside it.
+
+**Same inclusion rule in all four.** A park is in when a lift carries bikes up to
+dedicated downhill trails: a chairlift, gondola, cable car or funicular. Canada and Europe
+also list a few drag-lift parks, marked with the Surface Lift badge. Shuttle-only riding,
+pump tracks and skills parks are out, whatever the operator calls them. Each guide states
+the rule on the page (USA and Canada in the footer, in French too in Canada; New Zealand
+and Europe in the note above the map), so a change to the rule goes into all four.
 
 The USA and Canada guides also share the cross-border road-trip data. Their `tools/`
 folders are identical: `install-road-network.py` writes the same `NA_ROADS` road network
