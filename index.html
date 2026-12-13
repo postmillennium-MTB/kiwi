@@ -1465,6 +1465,8 @@ details[open] .prov-chevron { transform: rotate(180deg); }
 .card-note strong { color: var(--text-dim); font-weight: 600; }
 
 .card-footer { margin-top: auto; display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+/* national badge, pushed to the bottom-right corner, 36 px tall like the other guides' flags and crests */
+.card-flag { margin-left: auto; flex: none; display: block; }
 .card-link {
   display: inline-flex; align-items: center; gap: 4px;
   font-family: var(--font-d); font-size: 0.78rem; font-weight: 600;
@@ -2430,6 +2432,17 @@ const PARKS = [
    - Mt Hutt: its site lists no summer operation (mthutt.co.nz FAQs, Dec 2026).
    - Shuttle-only operations: excluded by definition, however good the descent. */
 
+/* ══════════════════════════════════════════════════ NATIONAL BADGE
+   Small badge in the bottom-right corner of each park card, shown 36 px tall to
+   match the state, provincial and country badges in the other three guides. New
+   Zealand's regions have no official flags, so every card shows the same badge:
+   the New Zealand coat of arms shield under the crown, with the royal cypher
+   (Jon's choice, 12 December 2026, from an image he supplied). Stored inline as
+   a 96 px tall WebP with a transparent background, trimmed to its edges, so the
+   page makes no outside requests. Drawn once as a <symbol>, so each card only
+   references it. */
+const NZ_BADGE = { w:50, h:96, name:'New Zealand', svg:'<image width="50" height="96" href="data:image/webp;base64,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"/>' };
+
 /* ══════════════════════════════════════════════════ PROVINCE REGISTRY
    New Zealand's regions. The registry keeps the Canada twin's name (PROVINCES,
    park.province, provColor…) so a fix in one guide ports to the other without
@@ -2563,6 +2576,21 @@ function renderBadge(key) {
 }
 
 /* ══════════════════════════════════════════════════ PARK CARD */
+/* The badge symbol, added to the page once (see NATIONAL BADGE). */
+function ensureFlagSprite() {
+  if (document.getElementById('flag-sprite')) return;
+  const div = document.createElement('div');
+  div.innerHTML = '<svg id="flag-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">'
+    + `<symbol id="flag-nz" viewBox="0 0 ${NZ_BADGE.w} ${NZ_BADGE.h}">${NZ_BADGE.svg}</symbol>`
+    + '</svg>';
+  document.body.appendChild(div.firstChild);
+}
+function renderFlag() {
+  ensureFlagSprite();
+  const f = NZ_BADGE, h = 36, w = Math.round(h * f.w / f.h * 10) / 10;
+  return `<svg class="card-flag" width="${w}" height="${h}" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${f.name}"><title>${f.name}</title><use href="#flag-nz"/></svg>`;
+}
+
 function renderCard(park) {
   const tx = T[lang];
   const nm = park.name[lang] || park.name.en;
@@ -2610,6 +2638,7 @@ function renderCard(park) {
   <div class="card-footer">
     <a class="card-link" href="${park.url}" target="_blank" rel="noopener">${tx.learnMore}</a>
     ${park.mapUrl ? `<a class="card-link card-link--map" href="${park.mapUrl}" target="_blank" rel="noopener">${tx.mapBtn}</a>` : ''}
+    ${renderFlag()}
   </div>
 </div>`;
 }
