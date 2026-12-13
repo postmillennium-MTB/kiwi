@@ -9,7 +9,7 @@ Last update: December 2026.
 
 A single-file interactive guide to every mountain bike park in New Zealand where a chairlift or gondola carries your bike up. It is built from the [Canada lift-served parks guide](https://github.com/postmillennium-MTB/Canada-mtb-parks) and shares its layout, themes and much of its code with the other PMR park guides (see Sister guides below).
 
-- Region-by-region park cards: vertical, trails, season, lift, badges, and a data line showing how well each card's figures are verified, when they were last checked and the sources behind them
+- Region-by-region park cards: vertical, trails, season, lift, badges, a data line showing how well each card's figures are verified, when they were last checked and the sources behind them, and New Zealand's coat of arms with the crown in the bottom-right corner (36 px tall like the state, provincial and country badges in the other guides; New Zealand's regions have no official flags). It is stored inside the page as a small WebP in `NZ_BADGE` (about 4.5 KB), so nothing is loaded from the network
 - Map of New Zealand with region-coloured park pins and shaded terrain, built into the file (no tile server)
 - **Stats** view: rank the parks by vertical drop or trail distance, or filter by badge
 - **Mountain** view, three styles picked with the Style buttons and remembered on the device:
