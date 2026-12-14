@@ -17,6 +17,9 @@ page needs at runtime.
   them provinces, inherited from the Canada guide). The land shapes are `NZ_LAND_GEO`.
 - **PMR site page:** postmillenniumrenaissance.com/kiwi/ (an iframe wrapper in
   `postmillennium-MTB/pmr-website`, folder `kiwi/`); `/parks-nz` forwards there.
+- **Links into the guide:** the PMR page forwards only the `#hash` to the iframe, so card links
+  carry their settings there: `#park=<slug>` opens a card (`applyHash()`). Park slugs are
+  therefore public link targets (and the Favorites keys): don't rename one without keeping the old one working.
 
 ## Sister guides (four PMR park guides)
 
