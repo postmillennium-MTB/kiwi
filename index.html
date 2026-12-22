@@ -1303,7 +1303,9 @@ details summary::-webkit-details-marker { display: none; }
 .search-icon {
   position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
   color: var(--text-muted); font-size: 0.9rem; pointer-events: none;
+  display: flex;
 }
+.search-icon svg { width: 16px; height: 16px; }
 .province-select {
   background: var(--bg-raised); border: 1px solid var(--border);
   border-radius: var(--r); padding: 8px 30px 8px 12px;
@@ -1332,7 +1334,8 @@ details summary::-webkit-details-marker { display: none; }
 .key-split-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bk-chevron { font-size: 0.65rem; transition: transform 0.2s; flex: 0 0 auto; }
 .key-split-btn.open .bk-chevron { transform: rotate(180deg); }
-.mv-icon { font-size: 0.85rem; flex: 0 0 auto; }
+.mv-icon { flex: 0 0 auto; display: flex; }
+.mv-icon svg { width: 18px; height: 18px; }
 #mountain-view-btn:hover { color: var(--gold); border-color: var(--gold-dim); }
 
 .badge-key-content {
@@ -1373,6 +1376,7 @@ details summary::-webkit-details-marker { display: none; }
 .badge--closed    { background: var(--badge-closed-bg);    color: var(--badge-closed-fg);    border-color: var(--badge-closed-bd); }
 .badge--closing   { background: var(--badge-closing-bg);   color: var(--badge-closing-fg);   border-color: var(--badge-closing-bd); }
 .badge--crankworx { background: var(--badge-crankworx-bg); color: var(--badge-crankworx-fg); border-color: var(--badge-crankworx-bd); }
+.badge svg { width: 12px; height: 12px; flex: none; }
 
 /* ═══════════════════════════════════════════════════════════ ACCORDIONS */
 .provinces-section {
@@ -1606,7 +1610,9 @@ details[open] .prov-chevron { transform: rotate(180deg); }
   border-bottom-color: transparent;
 }
 .origin-sum-left { display: flex; align-items: center; gap: 0.5rem; }
-.origin-sum-icon { font-size: 1rem; }
+.origin-sum-icon { display: flex; color: var(--gold); }
+.origin-sum-icon svg { width: 20px; height: 20px; }
+.card-link--map svg { width: 14px; height: 14px; flex: 0 0 auto; }
 #origin-sum-label {
   font-family: var(--font-d); font-size: 0.82rem; font-weight: 700;
   letter-spacing: 0.06em; color: var(--green); text-transform: uppercase;
@@ -2075,7 +2081,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
 <details class="origin-details" id="origin-details">
   <summary class="origin-summary" aria-label="The story so far">
     <div class="origin-sum-left">
-      <span class="origin-sum-icon" aria-hidden="true">🌿</span>
+      <span class="origin-sum-icon" aria-hidden="true"><!-- Lucide "history" (ISC) --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-history" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span>
       <span id="origin-sum-label">The story so far</span>
     </div>
     <span class="origin-sum-chevron" aria-hidden="true">▼</span>
@@ -2111,7 +2117,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
 <div class="controls">
   <div class="controls-row">
     <div class="search-wrap">
-      <span class="search-icon" aria-hidden="true">🔍</span>
+      <span class="search-icon" aria-hidden="true"><!-- Lucide "search" (ISC) --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
       <input type="search" class="search-input" id="search-input" placeholder="Search parks…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
     </div>
     <select class="province-select" id="prov-filter">
@@ -2131,7 +2137,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
     </button>
     <button type="button" class="key-split-btn" id="mountain-view-btn" onclick="goToMountainView()">
       <span class="key-split-label" id="mv-label">Mountain View</span>
-      <span class="mv-icon" aria-hidden="true">⛰</span>
+      <span class="mv-icon" aria-hidden="true"><!-- Lucide "mountain-snow" (ISC) --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mountain-snow" aria-hidden="true" focusable="false"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg></span>
     </button>
   </div>
   <div class="badge-key-content" id="badge-key-content" hidden>
@@ -2234,6 +2240,15 @@ const THEMES = [
    The canonical badge list and its display order. Used by both the Badge Key
    panel and the Stats filter pills — previously this array was written out
    twice, so adding a badge to one and not the other left it unfilterable. */
+/* Badge icons: Lucide (lucide.dev, ISC License), inline SVG, colour from the badge text.
+   closing = "hourglass", closed = "ban", soon = "construction", new = "sparkles", crankworx = "flag". */
+const BADGE_ICON = {
+  closing: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hourglass" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>',
+  closed: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ban" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>',
+  soon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-construction" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="8" rx="1"/><path d="M17 14v7"/><path d="M7 14v7"/><path d="M17 3v3"/><path d="M7 3v3"/><path d="M10 14 2.3 6.3"/><path d="m14 6 7.7 7.7"/><path d="m8 6 8 8"/></svg>',
+  new: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>',
+  crankworx: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flag" aria-hidden="true" focusable="false"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>',
+};
 const BADGE_ORDER = ['closing','closed','soon','new','crankworx'];
 
 /* ══════════════════════════════════════════════════ TRANSLATIONS */
@@ -2260,7 +2275,7 @@ const T = {
     bkJumpHint: 'Show parks with this badge in the Stats tab',
     vert: 'Vertical', trails: 'Trails', season: 'Season', lift: 'Lift',
     learnMore: '↗ Park website',
-    mapBtn: '🗺 Trail map',
+    mapBtn: 'Trail map',
     statsSort: 'Sort by',
     sortVert: 'Vertical Drop',
     sortTrails: 'Trail Distance',
@@ -2294,11 +2309,11 @@ const T = {
       l: 'existence confirmed, figures still being researched'
     },
     badges: {
-      closing: '⏳ Closing 2027',
-      closed:  '🚫 Closed',
-      soon:    '🚧 Coming soon',
-      new:     '⚡ New',
-      crankworx: '🏁 Crankworx',
+      closing: 'Closing 2027',
+      closed:  'Closed',
+      soon:    'Coming soon',
+      new:     'New',
+      crankworx: 'Crankworx',
     },
     badgeDesc: {
       closing: 'Operating now, with an announced end date for mountain biking; see the park note for the date',
@@ -2616,7 +2631,7 @@ function formatTrailsLabel(label) {
 /* ══════════════════════════════════════════════════ BADGE RENDERER */
 function renderBadge(key) {
   const tx = T[lang];
-  return `<span class="badge badge--${key}">${tx.badges[key]}</span>`;
+  return `<span class="badge badge--${key}">${BADGE_ICON[key] || ''}${tx.badges[key]}</span>`;
 }
 
 /* ══════════════════════════════════════════════════ PARK CARD */
@@ -2639,7 +2654,6 @@ function renderCard(park) {
   const tx = T[lang];
   const nm = park.name[lang] || park.name.en;
   const cy = park.city[lang] || park.city.en;
-  const sn = park.season[lang] || park.season.en;
   const lf = park.lift[lang] || park.lift.en;
   const nt = park.note ? (park.note[lang] || park.note.en) : null;
 
@@ -2669,10 +2683,9 @@ function renderCard(park) {
       <div class="stat-label">${tx.trails}</div>
       <div class="stat-val">${formatTrailsLabel(park.trailsLabel)}</div>
     </div>
-    <div class="stat">
-      <div class="stat-label">${tx.season}</div>
-      <div class="stat-val-sm">${sn}</div>
-    </div>
+    <!-- No Season line on the cards (Jon, December 2026): exact dates change every year and are
+         too hard to keep current, so readers follow the park's website for them. park.season
+         stays in the data as research notes only. -->
     <div class="stat">
       <div class="stat-label">${tx.lift}</div>
       <div class="stat-val-sm">${lf}</div>
@@ -2684,7 +2697,7 @@ function renderCard(park) {
   ${renderCardData(park)}
   <div class="card-footer">
     <a class="card-link" href="${park.url}" target="_blank" rel="noopener">${tx.learnMore}</a>
-    ${park.mapUrl ? `<a class="card-link card-link--map" href="${park.mapUrl}" target="_blank" rel="noopener">${tx.mapBtn}</a>` : ''}
+    ${park.mapUrl ? `<a class="card-link card-link--map" href="${park.mapUrl}" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map" aria-hidden="true" focusable="false"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>${tx.mapBtn}</a>` : ''}
     ${renderFlag()}
   </div>
 </div>`;
@@ -3142,7 +3155,7 @@ function renderStats() {
       var sel = statsBadge === k;
       ctrlHtml += '<button class="badge badge--' + k + ' stats-badge-pill'
         + (sel ? ' sel' : '') + '" onclick="setStatsBadge(\'' + k + '\')">'
-        + tx.badges[k] + '</button>';
+        + (BADGE_ICON[k] || '') + tx.badges[k] + '</button>';
     });
     ctrlHtml += '</div>';
     if (statsBadge && filtered.length === 0) {
@@ -4320,6 +4333,10 @@ function updateMapPopups() {
     const nm = park.name[lang] || park.name.en;
     const cy = park.city[lang] || park.city.en;
     const tx = T[lang];
+    /* The pin's name for screen readers and keyboard users (Leaflet puts the title on the
+       pin). Same as the USA and Canada guides' pins. */
+    m.options.title = nm;
+    if (m.getElement()) m.getElement().title = nm;
     const vertLine = formatVert(park);
 
     const badges = park.badges.map(b => renderBadge(b)).join(' ');
