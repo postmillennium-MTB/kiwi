@@ -38,7 +38,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Canterbury | Christchurch Adventure Park | 1.8 km chairlift | 435 m | ◐ Partly verified |
 | Bay of Plenty | Skyline Rotorua MTB Park | Gondola | 200 m | ✓ Verified |
 
-**Skyline Rotorua ends its mountain biking on 25 March 2027** (Skyline's own announcement). It carries the *Closing 2027* badge. When it closes, change its badge to `closed` and its note; the park count and the story text update themselves.
+**Skyline Rotorua ends its mountain biking on 25 March 2027** (Skyline's own announcement). It carries the *Closing 2027* badge. When it closes, change its badge to `closed`, its note and its row under "Closed parks"; the park count and the story text update themselves.
 
 ## Data source and confidence
 
@@ -58,6 +58,36 @@ Where figures come from secondary sources:
 - **Christchurch Adventure Park:** 435 m vertical is from Wikipedia. The park says "over 40" trails; no distance is published.
 
 Trail distance shows "—" where a park doesn't publish one, and those parks sort last on the Stats tab. The guide never guesses a figure.
+
+## Closed parks
+
+No park in this guide has closed yet. One has announced its last day.
+
+<!-- CLOSED-PARKS:BEGIN -->
+**Closed parks stay on record** (Jon's rule, December 2026). A park that closes keeps its card,
+marked Closed, and gets a row here with the date, what closed and a source. Rows are never deleted:
+a park that reopens or changes its name moves to the last table. `tools/check-closed-parks.py`
+runs on GitHub after every change and fails if a park goes missing from these tables or from the
+guide. The check reports the problem; it can't stop a change made directly on `main`, so fix a red
+result when it appears.
+
+#### Closed or paused, still on the guide
+
+| Park | Location | Status | Since | What closed | Coming back? | Source |
+|---|---|---|---|---|---|---|
+| Skyline Rotorua MTB Park | Rotorua, Bay of Plenty | Closing | 25 March 2027 | Daily mountain biking and the trails; the pump, slopestyle and dual slalom tracks stay for now | No | [Skyline announcement](https://rotorua.skyline.co.nz/things-to-do/mountain-bike-park-rotorua/announcement/) |
+
+#### Closed, no card on the guide
+
+| Park | Location | Since | What closed | Source |
+|---|---|---|---|---|
+
+#### Reopened, renamed or removed
+
+| Park | What happened |
+|---|---|
+
+<!-- CLOSED-PARKS:END -->
 
 ## What this tool does not do
 

@@ -20,6 +20,11 @@ page needs at runtime.
 - **Links into the guide:** the PMR page forwards only the `#hash` to the iframe, so card links
   carry their settings there: `#park=<slug>` opens a card (`applyHash()`). Park slugs are
   therefore public link targets (and the Favorites keys): don't rename one without keeping the old one working.
+- **Every closed park is on record in the README, and stays there** (Jon, December 2026). When a park
+  closes, pauses, reopens or is renamed, update the tables under "Closed parks" in README.md in the same
+  change, with the date, what closed and a source. Never delete a row or a closed park's card. Then run
+  `python3 -I tools/check-closed-parks.py`; GitHub runs it too and fails if a park has gone missing.
+  The script is the same file in all four guides, so change it in all four.
 - **No season dates on the cards** (Jon, December 2026): exact dates change every year and
   are too hard to keep current, so the card has no Season line and readers follow the park's
   website. `season` stays in each park's data as research notes only; don't put it back on
