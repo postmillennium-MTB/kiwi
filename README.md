@@ -226,6 +226,6 @@ Paste the icon into the file as inline SVG (nothing loaded from the network) and
 
 ## License
 
-PolyForm Noncommercial 1.0.0. See `LICENSE`.
+© 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered.
 
-Required Notice: Copyright (c) 2026 Post Millennium Renaissance (https://www.postmillenniumrenaissance.com)
+Earlier copies: versions of this repository published before this notice were offered under the PolyForm Noncommercial License 1.0.0. Copies already obtained under that license keep the rights it gave them. See `LICENSE`.
