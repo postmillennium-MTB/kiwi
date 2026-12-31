@@ -2315,7 +2315,7 @@ const T = {
     noDistance: '—',
     btnNZ: 'New Zealand',
     mapNote: `<strong>What counts?</strong> A lift that carries bikes up to dedicated downhill trails:<ul class="wc-list"><li>Chairlifts: yes</li><li>Gondolas: yes</li><li>Surface lifts (drag lifts such as T-bars and platters): yes</li><li>Funiculars: yes</li><li>easyLOOPsystem: yes</li><li>Shuttles: no</li></ul><strong>Why only {nWord}?</strong> Two near misses: Whakapapa on Mt Ruapehu runs a summer gondola but doesn't allow downhill biking, because national park bylaws limit bikes to formed roads; and Mt Hutt's site lists no summer operation. Every park here is in Bay of Plenty, Canterbury or Otago.`,
-    footerNote: `Last checked: 12 December 2026, against each park's own website (linked on every card), with Wikipedia, Singletracks and NZSki's media kit where a park doesn't publish a figure. Each card shows how well its figures are verified. Trail counts, vertical and season dates change; check the park before you travel. Inclusion requires a lift that carries bikes (chairlift, gondola, surface lift, funicular or easyLOOPsystem); shuttle-only operations are excluded. Park pins are placed approximately.<br><br>
+    footerNote: `Last checked: 31 December 2026, against each park's own website (linked on every card), with the sources named on the card where a park doesn't publish a figure. Each card shows how well its figures are verified. Trail counts, vertical and season dates change; check the park before you travel. Inclusion requires a lift that carries bikes (chairlift, gondola, surface lift, funicular or easyLOOPsystem); shuttle-only operations are excluded. Park pins are placed approximately.<br><br>
     Also see the <a href="https://www.postmillenniumrenaissance.com/usa/" target="_blank" rel="noopener">US lift-served bike parks guide</a> and the <a href="https://www.postmillenniumrenaissance.com/canada/" target="_blank" rel="noopener">Canada lift-served bike parks guide</a>.`,
     noResults: 'No parks match your filters.',
     /* per-card buttons and the Favorites filter; copyText fills {name} {city} {vertLabel} {vert} {trailsLabel} {trails} {guide} {url} */
@@ -2438,18 +2438,21 @@ const PARKS = [
     name:{en:'Skyline Queenstown Bike Park'},
     city:{en:'Queenstown, Otago'},
     coords:[-45.031, 168.658], vertM:450, vertFt:1476, trailsLabel:'45',
-    season:{en:'Year-round · hours vary by season'},
+    season:{en:'Late September to mid-May · hours vary'},
     lift:{en:'Skyline gondola (bike cabins carry 5 bikes + 5 riders)'},
     badges:[],
-    note:{en:"Gondola uplift from town to the Ben Lomond trails, which the Queenstown Mountain Bike Club maintains with Skyline and the district council. Bikes have ridden the gondola since 2011. Skyline's page gives the vertical as both 450 m and 480 m; 450 m (the figure in its key facts) is shown. Trail count and distance are from Skyline's own blog; the uplift page doesn't list them."},
+    note:{en:"The trails came before the gondola did. The Queenstown Mountain Bike Club says they began in the 1990s as a training ground for riders who wanted to race World Cups, and one is still called World Cup. In January 2011 Skyline put racks on the gondola for a four-month trial. About 5,000 riders did more than 58,000 runs, and the full park opened that September. It is called the Ben Lomond Trails now. Jess Blewitt, who has been on World Cup downhill podiums, is from Queenstown. Dunedin is about 170 km away as the crow flies. Skyline's page says both 450 m and 480 m of vertical, so the card uses 450. The 45 trails are the club's count, the 40 km the tourist office's."},
     url:'https://queenstown.skyline.co.nz/things-to-do/mountain-bike-uplift/',
     mapUrl:null,
     trailCount:45, trailKm:40, trailKmEst:false,
-    conf:'m', checked:'2026-12-12',
+    conf:'m', checked:'2026-12-31',
     sources:[
       {label:'Skyline uplift page', url:'https://queenstown.skyline.co.nz/things-to-do/mountain-bike-uplift/'},
-      {label:'Skyline blog (trail count)', url:'https://www.skyline.co.nz/blog/mountain-biking-nz/'},
-      {label:'Wikipedia (bikes since 2011)', url:'https://en.wikipedia.org/wiki/Skyline_Queenstown'}
+      {label:'Queenstown Mountain Bike Club (history, trail count)', url:'https://www.queenstownnz.co.nz/listing/queenstown-mountain-bike-club/9257/'},
+      {label:'Queenstown NZ (trail km)', url:'https://www.queenstownnz.co.nz/stories/post/the-lowdown-on-ben-lomond-trails/'},
+      {label:'Scoop (January 2011 trial)', url:'https://www.scoop.co.nz/stories/AK1101/S00548/new-queenstown-mountain-bike-service-creates-opportunities.htm'},
+      {label:'Scoop (September 2011 opening)', url:'https://www.scoop.co.nz/stories/SP1109/S00030/first-southern-hemisphere-gondola-accessed-bike-tracks-open.htm'},
+      {label:'1News (Jess Blewitt)', url:'https://www.1news.co.nz/2024/04/15/kiwi-mountain-biker-jess-blewitt-on-return-to-international-stage/'}
     ] },
 
   { id:2, province:'OTA', slug:'coronet-peak',
@@ -2459,15 +2462,18 @@ const PARKS = [
     season:{en:'5 Dec 2026 – 21 Mar 2027 · Wed–Sun (daily 26 Dec – 10 Jan)'},
     lift:{en:'Coronet Express (chairlift + gondola cabins)'},
     badges:[],
-    note:{en:"NZSki's summer bike park, 25 minutes from Queenstown. Twelve trails, Grade 2 to 6: six on the mountain and six reached from it. Lizard Wizard, a new Grade 6, debuts in summer 2026/27. Wednesday sunset sessions run to 8 pm. The vertical shown is the ski area's published 462 m (NZSki media kit); the bike park doesn't publish its own figure."},
+    note:{en:"New Zealand's first commercial ski area, open since 1947, is now digging for summer. A plan approved in 2024 allows up to 15 bike trails inside the ski area and two toward the valley floor. The first, Whakatipu View, opened in February 2026 and is 5 km of Grade 2. Lizard Wizard is the other end of the scale, a Grade 6 debuting in summer 2026/27. The long way down is the Dirty Four: Dirt Serpent, Rude Rock, Morning Glory and Hot Rod. It drops 1,200 m and ends far below the chairlift, so there is a shuttle back up. Queenstown is 16 km away by road, or about 14 if you could fly. The bike park doesn't publish its own vertical, so the 462 m is the ski area's."},
     url:'https://www.coronetpeak.co.nz/summer',
     mapUrl:'https://www.coronetpeak.co.nz/summer/mountain-info-maps',
     trailCount:12, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-12',
+    conf:'m', checked:'2026-12-31',
     sources:[
-      {label:'Coronet Peak summer', url:'https://www.coronetpeak.co.nz/summer'},
-      {label:'Coronet Peak FAQs (trails, dates)', url:'https://www.coronetpeak.co.nz/summer/faqs'},
-      {label:'NZSki media kit (vertical)', url:'https://www.nzski.com/media/6822/2026-winter-media-kit-coronet-peak.pdf'}
+      {label:'Coronet Peak new trails', url:'https://www.coronetpeak.co.nz/new-trails'},
+      {label:'Coronet Peak FAQs (trails, road distance)', url:'https://www.coronetpeak.co.nz/summer/faqs'},
+      {label:'Coronet Peak mountain biking (shuttle)', url:'https://www.coronetpeak.co.nz/summer/mountain-biking'},
+      {label:'LWB (Whakatipu View)', url:'https://lwb.co.nz/content/new-whakatipu-view-trail-officially-opens-at-coronet-peak/'},
+      {label:'Scoop (Hot Rod shuttle)', url:'https://www.scoop.co.nz/stories/CU2110/S00224.htm'},
+      {label:'NZSki media kit (vertical, 1947)', url:'https://www.nzski.com/media/6822/2026-winter-media-kit-coronet-peak.pdf'}
     ] },
 
   { id:3, province:'OTA', slug:'cardrona',
@@ -2477,15 +2483,17 @@ const PARKS = [
     season:{en:'17 Dec 2026 – 28 Feb 2027 · closed Tue–Wed off-peak, daily 28 Dec – 17 Jan'},
     lift:{en:"McDougall's Chondola + Whitestar Express"},
     badges:[],
-    note:{en:"Cardrona calls itself New Zealand's highest mountain bike park, with lift-served trails up to 1,860 m and the 10 km Peak to Pub descent to the valley floor. Late riding to 8 pm on Fridays. The vertical shown is the resort's 345 m lift-served descent before Peak to Pub. Cardrona doesn't publish a trail count or length; ~24 trails and ~25 km are from Singletracks (2019, updated 2021)."},
+    note:{en:"Cardrona calls itself New Zealand's highest mountain bike park, with trails from 1,860 m. The lifts cover 345 m of drop, and Peak to Pub carries on from there for 10 km. The pub is the Cardrona Hotel, one of four that served the valley's gold miners. The first building went up in the late 1860s, and James Paterson ran the place from 1926 until he died in 1961. The bike park had a two-week trial in January 2015 and its first full summer from that December. Wānaka is about 25 km off, measured straight over the hills. Cardrona doesn't publish a trail count or length. The ~24 trails and ~25 km are from Singletracks, which counted in 2019."},
     url:'https://cardrona-treblecone.com/summer',
     mapUrl:'https://cardrona-treblecone.com/summer/maps',
     trailCount:24, trailKm:25, trailKmEst:true,
-    conf:'m', checked:'2026-12-12',
+    conf:'m', checked:'2026-12-31',
     sources:[
       {label:'Cardrona summer', url:'https://cardrona-treblecone.com/summer'},
-      {label:'Cardrona MTB passes (vertical, dates)', url:'https://cardrona-treblecone.com/passes/mountain-biking'},
-      {label:'Singletracks (trails, 2021)', url:'https://www.singletracks.com/?p=249969'}
+      {label:'Cardrona MTB passes (vertical, Peak to Pub)', url:'https://cardrona-treblecone.com/passes/mountain-biking'},
+      {label:'Cardrona history', url:'https://cardrona-treblecone.com/about-us'},
+      {label:'Heritage New Zealand (Cardrona Hotel)', url:'https://www.heritage.org.nz/list-details/2239/2239'},
+      {label:'Singletracks (trails)', url:'https://www.singletracks.com/?p=249969'}
     ] },
 
   // ─── CANTERBURY ─────────────────────────────────────────────────────
@@ -2496,16 +2504,17 @@ const PARKS = [
     season:{en:'Year-round · seasonal hours'},
     lift:{en:'Chairlift, 1.8 km'},
     badges:['crankworx'],
-    note:{en:"Fifteen minutes from the city. The park says its 1.8 km chairlift is New Zealand's longest. It opened in December 2016, lost most of its forest in the February 2017 Port Hills fire, and reopened on 5 December 2017. Crankworx Christchurch runs 18–21 February 2027, the opening stop of the 2027 World Tour. The 435 m vertical is from Wikipedia; the park doesn't publish one."},
+    note:{en:"It opened on 16 December 2016 and burned eight weeks later. The Port Hills fire damaged the forest, the trails, the ziplines and the lift, which needed a new haul rope. The park was shut for ten months and reopened with three trails. It says it has over 40 now, plus New Zealand's longest chairlift at 1.8 km, and it is still rebuilding some of the trails it lost. The middle of Christchurch is about 8 km away on the map. The city council owns 54.73 per cent of the park and in December 2026 was looking to sell. Crankworx opens its 2027 World Tour here on 18 to 21 February. The park doesn't publish a vertical. The 435 m is from a government funding sheet."},
     url:'https://christchurchadventurepark.com/',
     mapUrl:'https://christchurchadventurepark.com/bike/trail-information',
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-12',
+    conf:'m', checked:'2026-12-31',
     sources:[
       {label:'Park: about us', url:'https://christchurchadventurepark.com/about-us'},
-      {label:'Park: trail status', url:'https://christchurchadventurepark.com/bike/trail-information'},
-      {label:'Park: Crankworx 2027', url:'https://christchurchadventurepark.com/crankworx-2026'},
-      {label:'Wikipedia (vertical)', url:'https://en.wikipedia.org/wiki/Christchurch_Adventure_Park'}
+      {label:'Australasian Leisure Management (10 years, council stake)', url:'https://www.ausleisure.com.au/news/christchurch-adventure-park-marks-10th-anniversary-amid-plans-for-ownership-change'},
+      {label:'Crankworx Christchurch', url:'https://www.crankworx.com/festivals/christchurch/'},
+      {label:'SportzHub (World Tour opener)', url:'https://www.sportzhub.com/article/crankworx-2027-world-tour-opens-in-new-zealand-with-christchurch-and-rotorua-festivals.html'},
+      {label:'Government funding sheet (vertical)', url:'https://mbie.govt.nz/dmsdocument/3072-christchurch-adventure-park-pdf'}
     ] },
 
   // ─── BAY OF PLENTY ──────────────────────────────────────────────────
@@ -2516,15 +2525,19 @@ const PARKS = [
     season:{en:'All year until 25 Mar 2027 · closed 24 Dec 2026 – 10 Jan 2027'},
     lift:{en:'Skyline gondola'},
     badges:['closing','crankworx'],
-    note:{en:"Skyline says its mountain biking ends on 25 March 2027. The trails close then; the pump, slopestyle and dual slalom tracks stay for now, and Crankworx isn't covered by the announcement. Crankworx Rotorua runs 10–14 March 2027. Skyline calls this New Zealand's first all-season gondola-assisted bike park: 12 runs on Mt Ngongotaha, Grade 3 to 6, longest 1.8 km."},
+    note:{en:"This one is closing. Skyline says its mountain biking ends on 25 March 2027, so it can focus on \"new and innovative visitor experiences\". The trails go then, though the pump, slopestyle and dual slalom tracks stay for now. The downhill world championships were here in 2006, when Sam Hill won the men's race, and the bike park followed in August 2014. Crankworx came in 2015 and is back on 10 to 14 March 2027, eleven days before the end. There are 12 runs on Mt Ngongotaha, Grade 3 to 6. Jenna Hastings, the 2022 junior downhill world champion, is from Rotorua. So is Zerode, whose gearbox bikes Rob Metz designed in a small workshop in town. Auckland is about 190 km away in a direct line."},
     url:'https://rotorua.skyline.co.nz/things-to-do/mountain-bike-park-rotorua/',
     mapUrl:null,
     trailCount:12, trailKm:12, trailKmEst:false,
-    conf:'v', checked:'2026-12-12',
+    conf:'v', checked:'2026-12-31',
     sources:[
-      {label:'Skyline MTB park page', url:'https://rotorua.skyline.co.nz/things-to-do/mountain-bike-park-rotorua/'},
       {label:'Skyline closure announcement', url:'https://rotorua.skyline.co.nz/things-to-do/mountain-bike-park-rotorua/announcement/'},
-      {label:'Crankworx Rotorua', url:'https://www.crankworx.com/rotorua/'}
+      {label:'Skyline MTB park page', url:'https://rotorua.skyline.co.nz/things-to-do/mountain-bike-park-rotorua/'},
+      {label:'Skyline history (2006, 2014, 2015)', url:'https://rotorua.skyline.co.nz/home/40-years-of-fun/40-years-history'},
+      {label:'Wikipedia (2006 Worlds)', url:'https://en.wikipedia.org/wiki/2006_UCI_Mountain_Bike_%26_Trials_World_Championships'},
+      {label:'Crankworx Rotorua', url:'https://www.crankworx.com/rotorua/events/dh/'},
+      {label:'Wikipedia (Jenna Hastings)', url:'https://en.wikipedia.org/wiki/Jenna_Hastings'},
+      {label:'NZ Herald (Zerode)', url:'https://www.nzherald.co.nz/rotorua-daily-post/news/rotorua-bike-designer-wins-major-cycling-industry-award/5DINTDLXUEU22KTVKGZCCCQ6BU'}
     ] }
 ];
 

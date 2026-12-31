@@ -42,7 +42,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 
 ## Data source and confidence
 
-Every figure comes from the park's own website, checked on 12 December 2026, except where a park doesn't publish one. Each card names its sources.
+Every figure comes from the park's own website, checked on 31 December 2026, except where a park doesn't publish one. Each card names its sources.
 
 | Tier | Shown as | Meaning |
 |---|---|---|
@@ -52,10 +52,10 @@ Every figure comes from the park's own website, checked on 12 December 2026, exc
 
 Where figures come from secondary sources:
 
-- **Skyline Queenstown:** the uplift page gives the vertical as both 450 m and 480 m; 450 m is shown. Trail count (45) and distance (40 km) are from Skyline's own blog, not the uplift page.
+- **Skyline Queenstown:** the uplift page gives the vertical as both 450 m and 480 m; 450 m is shown. Trail count (45) is the Queenstown Mountain Bike Club's and distance (40 km) is from Queenstown NZ, the tourist office; the uplift page gives neither.
 - **Coronet Peak:** 462 m is the ski area's vertical from NZSki's 2026 media kit; the bike park doesn't publish its own. No trail distance is published.
 - **Cardrona:** trail count (~24) and distance (~25 km) are from Singletracks (2019, updated 2021); Cardrona publishes neither. The distance shows with a ~.
-- **Christchurch Adventure Park:** 435 m vertical is from Wikipedia. The park says "over 40" trails; no distance is published.
+- **Christchurch Adventure Park:** 435 m vertical (1,427 ft) is from the government's funding sheet for the park. The park says "over 40" trails; no distance is published.
 
 Trail distance shows "—" where a park doesn't publish one, and those parks sort last on the Stats tab. The guide never guesses a figure.
 
@@ -114,8 +114,8 @@ The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.b
 ## How park cards are written
 
 The standard for all four PMR park guides (USA, Canada, New Zealand and Europe), set by the
-author in December 2026. It applies to new and rewritten cards; older cards here keep their
-text until they are next rewritten.
+author in December 2026. It applies to new and rewritten cards. All five cards here were rewritten to it on
+31 December 2026.
 
 **Voice.** The author's own, "redfoxrun" (their Pinkbike handle): plain, short, data-first
 sentences that say what is not known. Never invent ride experiences, and never write as if the
